@@ -1,6 +1,5 @@
 package com.plcoding.chat.presentation.chat_list_detail
 
-import androidx.compose.ui.input.key.Key.Companion.S
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

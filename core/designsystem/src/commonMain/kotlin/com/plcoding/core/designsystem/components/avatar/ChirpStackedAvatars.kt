@@ -12,7 +12,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
 fun ChirpStackedAvatars(
     modifier: Modifier = Modifier,
-    avatars: List<AvatarUi>,
+    avatars: List<ChatParticipantUi>,
     size: AvatarSize = AvatarSize.SMALL,
     maxVisible: Int = 2,
     overlapPercentage: Float = 0.4f
@@ -49,22 +49,22 @@ fun ChirpStackedAvatarsPreview() {
     ChirpTheme {
         ChirpStackedAvatars(
             avatars = listOf(
-                AvatarUi(
+                ChatParticipantUi(
                     id = "1",
                     username = "Erik",
                     initials = "ER"
                 ),
-                AvatarUi(
+                ChatParticipantUi(
                     id = "2",
                     username = "Ripka",
                     initials = "RI"
                 ),
-                AvatarUi(
+                ChatParticipantUi(
                     id = "3",
                     username = "Lolik",
                     initials = "LO"
                 ),
-                AvatarUi(
+                ChatParticipantUi(
                     id = "4",
                     username = "Ddum",
                     initials = "DD"

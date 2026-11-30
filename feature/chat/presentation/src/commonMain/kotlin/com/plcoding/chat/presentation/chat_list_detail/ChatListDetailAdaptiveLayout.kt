@@ -21,8 +21,10 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.plcoding.chat.presentation.create_chat.CreateChatRoot
 import com.plcoding.core.designsystem.theme.LocalDimensions
 import com.plcoding.core.designsystem.theme.extended
+import com.plcoding.core.presentation.util.DialogSheetScopedViewModelDialog
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -59,6 +61,7 @@ fun ChatListDetailAdaptiveLayout(
                             text = "Chat $index",
                             modifier = Modifier
                                 .clickable {
+                                    viewModel.onAction(ChatListDetailAction.OnCreateChatClick)
                                     viewModel.onAction(ChatListDetailAction.OnChatClick(index.toString()))
                                     scope.launch {
                                         scaffoldNavigator.navigateTo(ListDetailPaneScaffoldRole.Detail)
@@ -85,4 +88,9 @@ fun ChatListDetailAdaptiveLayout(
             }
         }
     )
+    DialogSheetScopedViewModelDialog(
+        visible = sharedState.dialogState is DialogState.CreateChat
+    ) {
+        CreateChatRoot()
+    }
 }
