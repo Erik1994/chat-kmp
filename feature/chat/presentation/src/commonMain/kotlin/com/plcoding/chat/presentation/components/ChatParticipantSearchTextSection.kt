@@ -35,7 +35,7 @@ fun ChatParticipantSearchTextSection(
                 horizontal = dimensions.dimen20,
                 vertical = dimensions.dimen16
             ),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(dimensions.dimen16)
     ) {
         ChirpTextField(

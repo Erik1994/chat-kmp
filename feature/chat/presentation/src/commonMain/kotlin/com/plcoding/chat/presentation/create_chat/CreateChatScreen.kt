@@ -39,7 +39,8 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun CreateChatRoot(
-    viewModel: CreateChatViewModel = koinViewModel()
+    viewModel: CreateChatViewModel = koinViewModel(),
+    onDismiss: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -50,7 +51,13 @@ fun CreateChatRoot(
     ) {
         CreateChatScreen(
             state = state,
-            onAction = viewModel::onAction
+            onAction = {
+                when(it) {
+                    CreateChatAction.OnDismissDialog -> onDismiss()
+                    else -> Unit
+                }
+                viewModel.onAction(it)
+            }
         )
     }
 }
@@ -96,7 +103,7 @@ fun CreateChatScreen(
                 onAction(CreateChatAction.OnAddClick)
             },
             isSearchEnabled = state.canAddParticipant,
-            isLoading = state.isLoadingParticipants,
+            isLoading = state.isSearching,
             error = state.searchError,
             onFocusChanged = {
                isTextFieldFocused = it

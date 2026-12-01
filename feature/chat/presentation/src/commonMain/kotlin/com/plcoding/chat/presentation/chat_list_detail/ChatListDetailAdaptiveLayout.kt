@@ -91,6 +91,8 @@ fun ChatListDetailAdaptiveLayout(
     DialogSheetScopedViewModelDialog(
         visible = sharedState.dialogState is DialogState.CreateChat
     ) {
-        CreateChatRoot()
+        CreateChatRoot {
+            viewModel.onAction(ChatListDetailAction.OnDismissCurrentDialog)
+        }
     }
 }

@@ -103,6 +103,8 @@ class LoginViewModel(
                 )
             }
 
+//            authService
+//                .verifyEmail("4W2NvBsFb4t83blmZTAbvBLCARCcaeY9lYHbZ2k-RXg")
             val email = state.value.emailTextFieldState.text.toString()
             val password = state.value.passwordTextFieldState.text.toString()
             authService
