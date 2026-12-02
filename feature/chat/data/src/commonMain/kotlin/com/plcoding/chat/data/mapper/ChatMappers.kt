@@ -9,5 +9,5 @@ fun ChatDto.toModel(): Chat = Chat(
     id = id,
     participants = participants.map(ChatParticipantDto::toModel),
     lastActivityAt = Instant.parse(lastActivityAt),
-    lastMessage = lastMessage.toModel()
+    lastMessage = lastMessage?.toModel()
 )
