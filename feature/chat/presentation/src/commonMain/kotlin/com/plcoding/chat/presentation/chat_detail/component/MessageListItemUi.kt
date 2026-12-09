@@ -1,0 +1,146 @@
+package com.plcoding.chat.presentation.chat_detail.component
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.plcoding.chat.domain.model.ChatMessageDeliveryStatus
+import com.plcoding.chat.presentation.model.MessageUi
+import com.plcoding.core.designsystem.components.avatar.ChatParticipantUi
+import com.plcoding.core.designsystem.theme.ChirpTheme
+import com.plcoding.core.designsystem.theme.LocalDimensions
+import com.plcoding.core.designsystem.theme.extended
+import com.plcoding.core.presentation.util.UiText
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+@Composable
+fun MessageListItemUi(
+    modifier: Modifier = Modifier,
+    messageUi: MessageUi,
+    onMessageLongClick: () -> Unit,
+    onDismissMessageMenu: () -> Unit,
+    onRetryClick: () -> Unit,
+    onDeleteClick: () -> Unit
+) {
+    Box(modifier = modifier) {
+        when (messageUi) {
+            is MessageUi.DateSeparator -> DateSeparatorUi(
+                modifier = Modifier.fillMaxWidth(),
+                date = messageUi.date.asString()
+            )
+
+            is MessageUi.LocalUserMessage -> LocalUserMessage(
+                message = messageUi,
+                onMessageLongClick = onMessageLongClick,
+                onDismissMessageMenu = onDismissMessageMenu,
+                onDeleteClick = onDeleteClick,
+                onRetryClick = onRetryClick
+            )
+
+            is MessageUi.OtherUserMessage -> OtherUserMessage(
+                message = messageUi
+            )
+        }
+    }
+}
+
+@Composable
+private fun DateSeparatorUi(
+    modifier: Modifier,
+    date: String
+) {
+    val dimensions = LocalDimensions.current
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        HorizontalDivider(modifier = Modifier.weight(1f))
+        Text(
+            text = date,
+            modifier = Modifier
+                .padding(horizontal = dimensions.dimen45),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.extended.textPlaceholder
+        )
+        HorizontalDivider(modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+@Preview
+fun MessageListItemLocalMessageUiPreview() {
+    ChirpTheme {
+        MessageListItemUi(
+            messageUi = MessageUi.LocalUserMessage(
+                id = "1",
+                content = "Hello world, this is a preview message that fills multiple times",
+                deliveryStatus = ChatMessageDeliveryStatus.SENT,
+                isMenuOpen = true,
+                formattedSentTime = UiText.DynamicString("Friday 2:20pm")
+            ),
+            onRetryClick = {},
+            onMessageLongClick = {},
+            onDeleteClick = {},
+            onDismissMessageMenu = {},
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+        )
+    }
+}
+
+@Composable
+@Preview
+fun MessageListItemLocalMessageRetryUiPreview() {
+    ChirpTheme {
+        MessageListItemUi(
+            messageUi = MessageUi.LocalUserMessage(
+                id = "1",
+                content = "Hello world, this is a preview message that fills multiple times",
+                deliveryStatus = ChatMessageDeliveryStatus.FAIL,
+                isMenuOpen = false,
+                formattedSentTime = UiText.DynamicString("Friday 2:20pm")
+            ),
+            onRetryClick = {},
+            onMessageLongClick = {},
+            onDeleteClick = {},
+            onDismissMessageMenu = {},
+            modifier = Modifier
+                .fillMaxWidth()
+
+        )
+    }
+}
+
+@Composable
+@Preview
+fun MessageListItemOtherMessageUiPreview() {
+    ChirpTheme {
+        MessageListItemUi(
+            messageUi = MessageUi.OtherUserMessage(
+                id = "1",
+                content = "Hello world, this is a preview message that fills multiple times",
+                formattedSentTime = UiText.DynamicString("Friday 2:20pm"),
+                sender = ChatParticipantUi(
+                    id = "1",
+                    username = "Erik",
+                    initials = "ER"
+                )
+            ),
+            onRetryClick = {},
+            onMessageLongClick = {},
+            onDeleteClick = {},
+            onDismissMessageMenu = {},
+            modifier = Modifier
+                .fillMaxWidth()
+        )
+    }
+}

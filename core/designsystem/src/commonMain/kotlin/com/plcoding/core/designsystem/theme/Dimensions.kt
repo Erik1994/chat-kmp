@@ -17,6 +17,7 @@ data class Dimensions(
     val dimen10: Dp = 10.dp,
     val dimen11: Dp = 11.dp,
     val dimen12: Dp = 12.dp,
+    val dimen14: Dp = 14.dp,
     val dimen15: Dp = 15.dp,
     val dimen16: Dp = 16.dp,
     val dimen18: Dp = 18.dp,
