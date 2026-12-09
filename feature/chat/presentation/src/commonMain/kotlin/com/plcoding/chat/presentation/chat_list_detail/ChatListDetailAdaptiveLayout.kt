@@ -27,6 +27,8 @@ import androidx.compose.ui.backhandler.BackHandler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import chirp.feature.chat.presentation.generated.resources.Res
 import chirp.feature.chat.presentation.generated.resources.add
+import com.plcoding.chat.presentation.chat_list.ChatListAction
+import com.plcoding.chat.presentation.chat_list.ChatListRoot
 import com.plcoding.chat.presentation.create_chat.CreateChatRoot
 import com.plcoding.core.designsystem.components.buttons.ChirpFloatingActionButton
 import com.plcoding.core.designsystem.theme.LocalDimensions
@@ -39,7 +41,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @OptIn(ExperimentalMaterial3AdaptiveApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ChatListDetailAdaptiveLayout(
-    viewModel: ChatListDetailViewModel = koinViewModel()
+    viewModel: ChatListDetailViewModel = koinViewModel(),
+    onLogout: () -> Unit,
 ) {
     val scaffoldDirective = crateNoSpacingPaneScaffoldDirective()
     val scaffoldNavigator = rememberListDetailPaneScaffoldNavigator()
@@ -60,42 +63,24 @@ fun ChatListDetailAdaptiveLayout(
         value = scaffoldNavigator.scaffoldValue,
         listPane = {
             AnimatedPane {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    floatingActionButton = {
-                        ChirpFloatingActionButton(
-                            onClick = {
-                                viewModel.onAction(ChatListDetailAction.OnCreateChatClick)
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = stringResource(Res.string.add)
+                ChatListRoot(
+                    onChatClick = {
+                        viewModel.onAction(ChatListDetailAction.OnChatClick(it.id))
+                        scope.launch {
+                            scaffoldNavigator.navigateTo(
+                                ListDetailPaneScaffoldRole.Detail
                             )
                         }
+                    },
+                    onConfirmLogoutClick = onLogout,
+                    onCreateChatClick = {
+                        viewModel.onAction(ChatListDetailAction.OnCreateChatClick)
+                    },
+                    onProfileSettingsClick = {
+                        viewModel.onAction(ChatListDetailAction.OnProfileSettingsClick)
                     }
-                ) { innerPadding ->
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize(),
-                        contentPadding = innerPadding
-                    ) {
-                        items(count = 100) { index ->
-                            Text(
-                                text = "Chat $index",
-                                modifier = Modifier
-                                    .clickable {
-                                        viewModel.onAction(ChatListDetailAction.OnChatClick(index.toString()))
-                                        scope.launch {
-                                            scaffoldNavigator.navigateTo(ListDetailPaneScaffoldRole.Detail)
-                                        }
-                                    }
-                                    .padding(dimensions.dimen16)
-                            )
-                        }
-                    }
-                }
-                }
+                )
+            }
         },
         detailPane = {
             AnimatedPane {
