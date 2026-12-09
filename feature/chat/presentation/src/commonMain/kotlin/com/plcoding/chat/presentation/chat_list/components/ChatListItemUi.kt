@@ -1,4 +1,4 @@
-package com.plcoding.chat.presentation.chat_list
+package com.plcoding.chat.presentation.chat_list.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +37,6 @@ import com.plcoding.core.designsystem.theme.titleXSmall
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Clock
-import kotlin.time.Instant
 
 @Composable
 fun ChatListItemUi(
