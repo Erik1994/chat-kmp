@@ -27,6 +27,7 @@ import chirp.feature.chat.presentation.generated.resources.Res
 import chirp.feature.chat.presentation.generated.resources.group_chat
 import chirp.feature.chat.presentation.generated.resources.you
 import com.plcoding.chat.domain.model.ChatMessage
+import com.plcoding.chat.presentation.components.ChatItemHeaderRow
 import com.plcoding.chat.presentation.model.ChatUi
 import com.plcoding.core.designsystem.components.avatar.ChatParticipantUi
 import com.plcoding.core.designsystem.components.avatar.ChirpStackedAvatars
@@ -64,50 +65,11 @@ fun ChatListItemUi(
                 .padding(dimensions.dimen16),
             verticalArrangement = Arrangement.spacedBy(dimensions.dimen16)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(dimensions.dimen12)
-            ) {
-                ChirpStackedAvatars(
-                    avatars = chat.otherParticipants
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(dimensions.dimen6)
-                ) {
-                    Text(
-                        text = if (!isGroupChat) {
-                            chat.otherParticipants.first().username
-                        } else {
-                            stringResource(Res.string.group_chat)
-                        },
-                        style = MaterialTheme.typography.titleXSmall,
-                        color = MaterialTheme.colorScheme.extended.textPrimary,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth(),
-                        maxLines = 1
-                    )
-                    if (isGroupChat) {
-                        val you = stringResource(Res.string.you)
-                        val formattedUsernames = remember(chat.otherParticipants) {
-                            "$you, " + chat.otherParticipants.joinToString {
-                                it.username
-                            }
-                        }
-
-                        Text(
-                            text = formattedUsernames,
-                            color = MaterialTheme.colorScheme.extended.textPlaceholder,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.fillMaxWidth(),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
+            ChatItemHeaderRow(
+                chat = chat,
+                isGroupChat = isGroupChat,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             chat.lastMessage?.let {
                 val previewMessage = buildAnnotatedString {

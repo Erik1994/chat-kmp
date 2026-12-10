@@ -29,6 +29,8 @@ import com.plcoding.chat.presentation.components.ChatHeader
 import com.plcoding.core.designsystem.components.avatar.ChatParticipantUi
 import com.plcoding.core.designsystem.components.avatar.ChirpAvatarPhoto
 import com.plcoding.core.designsystem.components.brand.ChirpHorizontalDivider
+import com.plcoding.core.designsystem.components.dropdown.ChirpDropDownMenu
+import com.plcoding.core.designsystem.components.dropdown.DropDownItem
 import com.plcoding.core.designsystem.theme.ChirpTheme
 import com.plcoding.core.designsystem.theme.LocalDimensions
 import com.plcoding.core.designsystem.theme.extended
@@ -99,64 +101,25 @@ fun ProfileAvatarSection(
                 onClick = onClick
             )
         }
-        DropdownMenu(
-            expanded = isMenuOpen,
-            onDismissRequest = onDismissMenu,
-            containerColor = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(dimensions.dimen16),
-            border = BorderStroke(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.extended.surfaceOutline
+
+        ChirpDropDownMenu(
+            isOpen = isMenuOpen,
+            onDismiss = onDismissMenu,
+            items = listOf(
+                DropDownItem(
+                    title = stringResource(Res.string.profile_setting),
+                    icon = vectorResource(DesignSystemRes.drawable.settings_icon),
+                    contentColor = MaterialTheme.colorScheme.extended.textSecondary,
+                    onClick = onProfileSettingsClick
+                ),
+                DropDownItem(
+                    title = stringResource(Res.string.logout),
+                    icon = vectorResource(DesignSystemRes.drawable.log_out_icon),
+                    contentColor = MaterialTheme.colorScheme.extended.destructiveHover,
+                    onClick = onLogoutClick
+                )
             )
-        ) {
-            DropdownMenuItem(
-                text = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(dimensions.dimen12)
-                    ) {
-                        Icon(
-                            imageVector = vectorResource(DesignSystemRes.drawable.settings_icon),
-                            contentDescription = stringResource(Res.string.profile_setting),
-                            tint = MaterialTheme.colorScheme.extended.textSecondary,
-                            modifier = Modifier.size(dimensions.dimen20)
-                        )
-                        Text(
-                            text = stringResource(Res.string.profile_setting),
-                            color = MaterialTheme.colorScheme.extended.textSecondary,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                },
-                onClick = {
-                    onDismissMenu()
-                    onProfileSettingsClick()
-                }
-            )
-            ChirpHorizontalDivider()
-            DropdownMenuItem(
-                text = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(dimensions.dimen12)
-                    ) {
-                        Icon(
-                            imageVector = vectorResource(DesignSystemRes.drawable.log_out_icon),
-                            contentDescription = stringResource(Res.string.logout),
-                            tint = MaterialTheme.colorScheme.extended.destructiveHover,
-                            modifier = Modifier.size(dimensions.dimen20)
-                        )
-                        Text(
-                            text = stringResource(Res.string.logout),
-                            color = MaterialTheme.colorScheme.extended.destructiveHover,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                },
-                onClick = {
-                    onDismissMenu()
-                    onLogoutClick()
-                }
-            )
-        }
+        )
     }
 }
 
