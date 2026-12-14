@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -14,7 +15,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color.Companion.Red
 import chirp.core.designsystem.generated.resources.arrow_left_icon
 import chirp.core.designsystem.generated.resources.dots_icon
 import chirp.core.designsystem.generated.resources.log_out_icon
@@ -42,9 +42,9 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Clock
 
 @Composable
-fun ChildDetailHeader(
+fun ChatDetailHeader(
     modifier: Modifier = Modifier,
-    chatUi: ChatUi,
+    chatUi: ChatUi?,
     isDetailPresent: Boolean,
     isChatOptionsDropDownOpen: Boolean,
     onChatOptionsClick: () -> Unit,
@@ -54,7 +54,6 @@ fun ChildDetailHeader(
     onBackClick: () -> Unit
 ) {
     val dimensions = LocalDimensions.current
-    val isGroupChat = chatUi.otherParticipants.size > 1
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -77,15 +76,20 @@ fun ChildDetailHeader(
             }
         }
 
-        ChatItemHeaderRow(
-            chat = chatUi,
-            isGroupChat = isGroupChat,
-            modifier = Modifier
-                .weight(1f)
-                .clickable {
-                    onManageChatClick()
-                }
-        )
+        chatUi?.let {
+            val isGroupChat = chatUi.otherParticipants.size > 1
+            ChatItemHeaderRow(
+                chat = it,
+                isGroupChat = isGroupChat,
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable {
+                        onManageChatClick()
+                    }
+            )
+        } ?: run {
+            Spacer(modifier = Modifier.weight(1f))
+        }
 
         Box {
             ChirpIconButton(
@@ -127,7 +131,7 @@ fun ChatDetailHeaderPreview() {
     ChirpTheme {
         ChatHeader {
             Column(modifier = Modifier.fillMaxSize()) {
-                ChildDetailHeader(
+                ChatDetailHeader(
                     isDetailPresent = false,
                     isChatOptionsDropDownOpen = true,
                     chatUi = ChatUi(
