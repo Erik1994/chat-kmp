@@ -14,6 +14,6 @@ interface ChatParticipantDao {
     @Upsert
     suspend fun upsertParticipants(participants: List<ChatParticipantEntity>)
 
-    @Query("SELECT * FROM chatmessageentity")
+    @Query("SELECT * FROM chatparticipantentity")
     suspend fun getAllParticipants(): List<ChatParticipantEntity>
 }
